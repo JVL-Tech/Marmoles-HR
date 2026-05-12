@@ -88,7 +88,7 @@
     .hero__stat-l { font-size: 12px; color: var(--stone-400); margin-top: 4px; }
 
     /* Hero image mosaic */
-    .hero__right { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 3px; background: var(--white); padding: 116px 0 248px; }
+    .hero__right { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 3px; background: var(--white); padding: 116px max(28px, calc((100vw - var(--max)) / 2 + 28px)) 248px 0; }
     .hero__tile { position: relative; overflow: hidden; background: var(--stone-200); }
     .hero__tile:nth-child(1) { grid-row: span 2; }
     .hero__tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; filter: blur(3px); transform: scale(1.08); transition: transform .5s ease; }
