@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Marbles and Granites Hermanos Ruiz — Madrid -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #F7F5F2;
+      --white:    #FFFFFF;
+      --stone-50: #F2EFE9;
+      --stone-100:#E8E3DA;
+      --stone-200:#D4CCC0;
+      --stone-400:#9A9085;
+      --stone-600:#6B6258;
+      --stone-800:#2E2B26;
+      --ink:      #171614;
+      --gold:     #9FCAD2;
+      --gold-lt:  #C2E0E5;
+      --serif: 'Playfair Display', Georgia, serif;
+      --sans:  'Inter', system-ui, sans-serif;
+      --max:   1180px;
+      --shadow: 0 2px 20px rgba(0,0,0,.07);
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--sans); background: var(--bg); color: var(--ink); font-size: 16px; line-height: 1.6; }
+    a { text-decoration: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+
+    .wrap    { max-width: var(--max); margin: 0 auto; padding: 0 28px; }
+    .section { padding: 96px 0; }
+    .section--stone { background: var(--stone-50); }
+    .section--white { background: var(--white); }
+
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 18px;
+    }
+    .eyebrow::before { content: ''; display: block; width: 32px; height: 1.5px; background: var(--gold); flex-shrink: 0; }
+    .h2 { font-family: var(--serif); font-size: clamp(26px, 3.5vw, 42px); font-weight: 600; line-height: 1.15; color: var(--ink); margin-bottom: 14px; }
+    .lead { font-size: 16px; color: var(--stone-600); max-width: 540px; line-height: 1.75; }
+
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 26px; border-radius: 6px; font-size: 14px; font-weight: 600; letter-spacing: .02em; cursor: pointer; border: none; transition: all .2s ease; font-family: var(--sans); }
+    .btn-dark  { background: var(--ink); color: var(--white); }
+    .btn-dark:hover { background: var(--stone-800); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.18), 0 0 0 3px rgba(159,202,210,.18); }
+    .btn-outline { background: transparent; color: var(--ink); border: 1.5px solid var(--stone-200); }
+    .btn-outline:hover { border-color: var(--gold); color: var(--ink); transform: translateY(-2px); box-shadow: 0 6px 18px rgba(159,202,210,.25); }
+
+    /* RIBBON */
+    .ribbon { background: var(--ink); color: rgba(255,255,255,.85); text-align: center; padding: 9px 24px; font-size: 12px; font-weight: 500; letter-spacing: .04em; position: sticky; top: 0; z-index: 200; transition: transform .3s ease, opacity .3s ease; }
+    .ribbon.hidden { transform: translateY(-100%); opacity: 0; pointer-events: none; }
+    .ribbon strong { color: var(--gold-lt); }
+
+    /* NAVBAR */
+    .nav { position: sticky; top: 36px; z-index: 100; background: rgba(247,245,242,.93); backdrop-filter: blur(16px); border-bottom: 1px solid var(--stone-100); transition: top .3s ease; }
+    .nav.ribbon-hidden { top: 0; }
+    .nav__inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .nav__logo { display: flex; align-items: center; gap: 12px; }
+    .nav__logo-img { height: 40px; width: auto; flex-shrink: 0; display: block; }
+    .nav__logo-name { font-family: var(--serif); font-size: 17px; font-weight: 600; color: var(--ink); line-height: 1.2; }
+    .nav__logo-sub { font-family: var(--sans); font-size: 10px; font-weight: 400; letter-spacing: .12em; text-transform: uppercase; color: var(--stone-400); display: block; }
+    .nav__menu { display: flex; gap: 28px; list-style: none; }
+    .nav__menu a { font-size: 13.5px; font-weight: 500; color: var(--stone-600); transition: color .15s; position: relative; padding-bottom: 4px; }
+    .nav__menu a:hover { color: var(--ink); }
+    .nav__menu a::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 2px; background: var(--gold); border-radius: 2px; transition: width .25s ease; }
+    .nav__menu a.active { color: var(--ink); }
+    .nav__menu a.active::after { width: 100%; }
+    .nav__actions { display: flex; gap: 10px; align-items: center; }
+    .nav__phone { font-size: 13px; font-weight: 600; color: var(--stone-600); }
+
+    /* HERO */
+    .hero { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; background: var(--white); overflow: hidden; }
+    .hero__left { padding: 72px 48px 72px max(28px, calc((100vw - var(--max)) / 2 + 28px)); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+    .hero__badge { display: inline-flex; align-items: center; gap: 8px; background: var(--stone-50); border: 1px solid var(--stone-100); border-radius: 99px; padding: 6px 14px; font-size: 12px; font-weight: 500; color: var(--stone-600); margin-bottom: 28px; }
+    .hero__badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+    .hero__title { font-family: var(--serif); font-size: clamp(36px, 5vw, 62px); font-weight: 700; line-height: 1.07; color: var(--ink); margin-bottom: 22px; }
+    .hero__title em { font-style: italic; color: var(--gold); }
+    .hero__desc { font-size: 17px; color: var(--stone-600); line-height: 1.75; margin-bottom: 36px; max-width: 440px; }
+    .hero__actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 56px; }
+    .hero__stats { display: flex; gap: 36px; padding-top: 36px; border-top: 1px solid var(--stone-100); flex-wrap: wrap; }
+    .hero__stat-n { font-family: var(--serif); font-size: 30px; font-weight: 700; color: var(--ink); line-height: 1; }
+    .hero__stat-l { font-size: 12px; color: var(--stone-400); margin-top: 4px; }
+
+    /* Hero image mosaic */
+    .hero__right { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 3px; background: var(--white); padding: 116px 0 248px; }
+    .hero__tile { position: relative; overflow: hidden; background: var(--stone-200); }
+    .hero__tile:nth-child(1) { grid-row: span 2; }
+    .hero__tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; filter: blur(3px); transform: scale(1.08); transition: transform .5s ease; }
+    .hero__tile:hover img { transform: scale(1.12); }
+    .hero__tile-label { position: absolute; bottom: 12px; left: 12px; padding: 5px 10px; border-radius: 4px; font-size: 10px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; backdrop-filter: blur(8px); }
+    .hero__tile-label--light { background: rgba(255,255,255,.82); color: var(--stone-800); }
+    .hero__tile-label--dark  { background: rgba(0,0,0,.45);  color: rgba(255,255,255,.92); }
+
+    /* STRIP */
+    .strip { background: var(--stone-100); border-top: 1px solid var(--stone-200); border-bottom: 1px solid var(--stone-200); padding: 18px 0; margin-top: 0; }
+    .strip__inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+    .strip__item { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--stone-600); white-space: nowrap; }
+    .strip__item strong { color: var(--ink); font-weight: 600; }
+    .strip__sep { width: 1px; height: 14px; background: var(--stone-200); flex-shrink: 0; }
+    .strip__link { color: var(--stone-600); transition: color .16s; }
+    .strip__link:hover { color: var(--ink); }
+
+    /* SERVICIOS */
+    .services-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 52px; gap: 24px; flex-wrap: wrap; }
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--stone-100); border-radius: 14px; overflow: hidden; border: 2px solid var(--stone-100); }
+    .svc { background: var(--white); padding: 36px 30px; transition: background .18s; }
+    .svc:hover { background: var(--stone-50); }
+    .svc__num { font-family: var(--serif); font-size: 12px; color: var(--gold); font-weight: 600; margin-bottom: 20px; letter-spacing: .06em; }
+    .svc__icon {
+      width: 40px; height: 40px; margin-bottom: 18px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .svc__icon svg { width: 100%; height: 100%; }
+    .svc__title { font-family: var(--serif); font-size: 19px; font-weight: 600; color: var(--ink); margin-bottom: 10px; }
+    .svc__desc { font-size: 13.5px; color: var(--stone-600); line-height: 1.65; }
+    .svc__tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+    .svc__tag { background: var(--stone-50); border: 1px solid var(--stone-100); border-radius: 4px; padding: 3px 9px; font-size: 11px; font-weight: 500; color: var(--stone-600); }
+
+    /* GALERÍA */
+    .gallery-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; margin-bottom: 56px; }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-template-rows: 220px 220px;
+      gap: 10px;
+    }
+    .g-item { border-radius: 10px; overflow: hidden; position: relative; background: var(--stone-200); }
+    .g-item:nth-child(1) { grid-column: span 7; }
+    .g-item:nth-child(2) { grid-column: span 5; }
+    .g-item:nth-child(3) { grid-column: span 4; }
+    .g-item:nth-child(4) { grid-column: span 4; }
+    .g-item:nth-child(5) { grid-column: span 4; }
+    .g-item img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; filter: blur(3px); transform: scale(1.08); transition: transform .5s ease; }
+    .g-item:hover img { transform: scale(1.12); }
+    .g-sample { position: absolute; bottom: 12px; right: 12px; background: rgba(0,0,0,.45); backdrop-filter: blur(4px); padding: 3px 8px; border-radius: 4px; font-size: 10px; color: rgba(255,255,255,.7); letter-spacing: .06em; }
+    .g-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.55) 0%, transparent 55%); opacity: 0; transition: opacity .25s; }
+    .g-item:hover .g-overlay { opacity: 1; }
+    .g-caption { position: absolute; bottom: 14px; left: 16px; right: 16px; color: var(--white); font-size: 13px; font-weight: 600; opacity: 0; transition: opacity .25s; }
+    .g-item:hover .g-caption { opacity: 1; }
+    .g-tag { position: absolute; top: 12px; left: 12px; background: rgba(255,255,255,.88); backdrop-filter: blur(6px); padding: 4px 10px; border-radius: 4px; font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--stone-800); }
+    .g-tag--dark { background: rgba(0,0,0,.5); color: rgba(255,255,255,.92); }
+
+    /* UBICACIONES */
+    .locations-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 52px; }
+    .loc-card { background: var(--white); border: 1px solid var(--stone-100); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); }
+    .loc-card__map { height: 200px; background: var(--stone-50); position: relative; overflow: hidden; }
+    .loc-card__map iframe { width: 100%; height: 100%; border: none; display: block; filter: grayscale(20%); }
+    .loc-card__body { padding: 26px 28px; }
+    .loc-card__type { font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+    .loc-card__name { font-family: var(--serif); font-size: 19px; font-weight: 600; color: var(--ink); margin-bottom: 16px; }
+    .loc-card__row { display: flex; gap: 12px; margin-bottom: 9px; font-size: 13.5px; color: var(--stone-600); align-items: flex-start; }
+    .loc-card__row-label { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--stone-400); min-width: 52px; flex-shrink: 0; padding-top: 2px; }
+    .loc-card__note { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--stone-100); font-size: 12px; color: var(--stone-400); font-style: italic; }
+
+    /* PROCESO */
+    .process-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; background: var(--stone-100); border-radius: 14px; overflow: hidden; margin-top: 56px; }
+    .step { background: var(--white); padding: 40px 28px; position: relative; }
+    .step__arrow { position: absolute; top: 42px; right: -14px; width: 28px; height: 28px; background: var(--bg); border: 1px solid var(--stone-100); border-radius: 50%; display: grid; place-items: center; z-index: 1; }
+    .step__arrow svg { width: 10px; height: 10px; stroke: var(--stone-400); fill: none; stroke-width: 2; }
+    .step:last-child .step__arrow { display: none; }
+    .step__num { font-family: var(--serif); font-size: 44px; font-weight: 700; color: var(--stone-100); line-height: 1; margin-bottom: 18px; }
+    .step__title { font-weight: 600; font-size: 15px; color: var(--ink); margin-bottom: 8px; }
+    .step__desc { font-size: 13px; color: var(--stone-600); line-height: 1.65; }
+
+    /* CONTACTO */
+    .contact-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; align-items: start; margin-top: 56px; }
+    .contact-block { margin-bottom: 30px; }
+    .contact-block__label { font-size: 10px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+    .contact-block__value { font-size: 18px; font-weight: 600; color: var(--ink); font-family: var(--serif); }
+    .contact-block__value a { color: var(--ink); }
+    .contact-block__value a:hover { color: var(--gold); }
+    .contact-block__sub { font-size: 13px; color: var(--stone-400); margin-top: 4px; }
+    .contact-hours { background: var(--stone-50); border: 1px solid var(--stone-100); border-radius: 10px; padding: 18px 20px; margin-top: 8px; }
+    .contact-hours__row { display: flex; justify-content: space-between; font-size: 13.5px; padding: 7px 0; border-bottom: 1px solid var(--stone-100); }
+    .contact-hours__row:last-child { border-bottom: none; }
+    .contact-hours__day { color: var(--stone-600); }
+    .contact-hours__time { font-weight: 600; color: var(--ink); }
+
+    .contact-form { background: var(--white); border: 1px solid var(--stone-100); border-radius: 16px; padding: 40px; box-shadow: var(--shadow); }
+    .contact-form__title { font-family: var(--serif); font-size: 22px; font-weight: 600; margin-bottom: 28px; color: var(--ink); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .fg { margin-bottom: 18px; }
+    .fg label { display: block; font-size: 11px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--stone-400); margin-bottom: 7px; }
+    .fg input, .fg textarea, .fg select { width: 100%; background: var(--bg); border: 1.5px solid var(--stone-100); border-radius: 7px; padding: 11px 15px; font-family: var(--sans); font-size: 14px; color: var(--ink); outline: none; transition: border-color .18s, background .18s; }
+    .fg input:focus, .fg textarea:focus, .fg select:focus { border-color: var(--gold); background: var(--white); }
+    .fg textarea { resize: vertical; min-height: 100px; }
+    .fg select { appearance: none; cursor: pointer; }
+    .fg select option { background: var(--white); }
+
+    /* FOOTER */
+    .footer { background: var(--ink); padding: 64px 0 32px; }
+    .footer__top { display: grid; grid-template-columns: 2.2fr 1fr 1fr 1fr; gap: 48px; padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,.08); margin-bottom: 32px; }
+    .footer__logo { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .footer__logo > div { display: flex; flex-direction: column; }
+    .footer__logo-mark { width: 32px; height: 32px; background: var(--gold); border-radius: 5px; display: grid; place-items: center; font-family: var(--serif); font-size: 13px; font-weight: 700; color: var(--ink); flex-shrink: 0; }
+    .footer__logo-name { font-family: var(--serif); font-size: 17px; font-weight: 600; color: var(--white); }
+    .footer__brand-desc { font-size: 13.5px; color: rgba(255,255,255,.45); line-height: 1.7; margin-bottom: 20px; }
+    .footer__contact-line { font-size: 13px; color: rgba(255,255,255,.55); margin-bottom: 6px; }
+    .footer__contact-line strong { color: rgba(255,255,255,.8); }
+    .footer__col-title { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.3); margin-bottom: 16px; }
+    .footer__links { list-style: none; }
+    .footer__links li { margin-bottom: 10px; }
+    .footer__links a { font-size: 13.5px; color: rgba(255,255,255,.5); transition: color .16s; }
+    .footer__links a:hover { color: rgba(255,255,255,.9); }
+    .footer__bottom { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .footer__copy { font-size: 12px; color: rgba(255,255,255,.3); }
+    .footer__copy strong { color: rgba(255,255,255,.5); }
+    .footer__legal { display: flex; gap: 20px; }
+    .footer__legal a { font-size: 12px; color: rgba(255,255,255,.3); transition: color .16s; }
+    .footer__legal a:hover { color: rgba(255,255,255,.6); }
+
+    /* REVEAL */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .55s ease, transform .55s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-delay-1 { transition-delay: .1s; }
+    .reveal-delay-2 { transition-delay: .2s; }
+    .reveal-delay-3 { transition-delay: .3s; }
+    .reveal-delay-4 { transition-delay: .4s; }
+    .reveal-delay-5 { transition-delay: .5s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+
+    @media (max-width: 1024px) {
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero__right { display: none; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-intro { grid-template-columns: 1fr; gap: 32px; }
+      .footer__top { grid-template-columns: 1fr 1fr; }
+      .process-grid { grid-template-columns: repeat(2, 1fr); }
+      .step__arrow { display: none; }
+    }
+    @media (max-width: 768px) {
+      .nav__menu, .nav__phone { display: none; }
+      .hero__left { padding: 60px 28px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .g-item { grid-column: span 1 !important; grid-row: span 1 !important; height: 180px; }
+      .locations-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer__top { grid-template-columns: 1fr; }
+      .strip__inner { flex-direction: column; align-items: flex-start; gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- RIBBON -->
+<div class="ribbon">
+  <strong>DEMO</strong> — Propuesta de mejora web · Mármoles y Granitos Hermanos Ruiz · Diseñado por JVLT
+</div>
+
+<!-- NAVBAR -->
+<nav class="nav">
+  <div class="wrap nav__inner">
+    <a href="#" class="nav__logo">
+      <img src="imagotipo.png" alt="Hermanos Ruiz" class="nav__logo-img" />
+      <div>
+        <span class="nav__logo-name">Hermanos Ruiz</span>
+        <span class="nav__logo-sub">Mármoles y Granitos · Madrid</span>
+      </div>
+    </a>
+    <ul class="nav__menu">
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#materiales">Materiales</a></li>
+      <li><a href="#nosotros">Ubicaciones</a></li>
+      <li><a href="#proceso">Proceso</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <div class="nav__actions">
+      <a href="tel:914057283" class="nav__phone">91 405 72 83</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero__left">
+    <div class="hero__badge">
+      <span class="hero__badge-dot"></span>
+      Mármoles y Granitos · Madrid · Más de 40 años
+    </div>
+    <h1 class="hero__title">Encimeras, baños
+      y decoración en piedra<br />
+      <em>a medida para tu hogar</em>
+    </h1>
+    <p class="hero__desc">
+      Fabricamos e instalamos en mármol y granito: encimeras de cocina, baños, mesas, chimeneas, columnas y suelos. También realizamos todo tipo de trabajos funerarios. Fábrica propia en Arganda del Rey.
+    </p>
+    <div class="hero__actions">
+      <a href="#contacto" class="btn btn-dark">Solicitar presupuesto</a>
+      <a href="#servicios" class="btn btn-outline">Ver servicios</a>
+    </div>
+    <div class="hero__stats">
+      <div>
+        <div class="hero__stat-n">+40</div>
+        <div class="hero__stat-l">Años de experiencia</div>
+      </div>
+      <div>
+        <div class="hero__stat-n">2</div>
+        <div class="hero__stat-l">Instalaciones propias</div>
+      </div>
+      <div>
+        <div class="hero__stat-n">Madrid</div>
+        <div class="hero__stat-l">Zona de servicio</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero__right">
+    <div class="hero__tile">
+      <img src="https://images.unsplash.com/photo-1556909172-54557c7e4fb7?w=900&q=80&fit=crop&crop=center" alt="Encimera de mármol en cocina" loading="eager" />
+      <span class="hero__tile-label hero__tile-label--light">Encimera de mármol</span>
+    </div>
+    <div class="hero__tile">
+      <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=600&q=80&fit=crop&crop=center" alt="Baño en mármol" loading="eager" />
+      <span class="hero__tile-label hero__tile-label--dark">Baño en mármol</span>
+    </div>
+    <div class="hero__tile">
+      <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=600&q=80&fit=crop&crop=center" alt="Decoración en piedra natural" loading="eager" />
+      <span class="hero__tile-label hero__tile-label--dark">Decoración</span>
+    </div>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="wrap strip__inner">
+    <div class="strip__item">
+      <span class="strip__sep"></span>
+      <span><strong>Oficina:</strong> C/ Santa Prisca 7, La Elipa · Madrid</span>
+    </div>
+    <div class="strip__item">
+      <span class="strip__sep"></span>
+      <span><strong>Fábrica propia</strong> en Arganda del Rey</span>
+    </div>
+    <div class="strip__item">
+      <span class="strip__sep"></span>
+      <span><strong>Tel:</strong> <a href="tel:914057283" class="strip__link">91 405 72 83</a> · <a href="tel:606595691" class="strip__link">606 59 56 91</a></span>
+    </div>
+    <div class="strip__item">
+      <span class="strip__sep"></span>
+      <span><strong>Email:</strong> <a href="mailto:info@marmolesruiz.es" class="strip__link">info@marmolesruiz.es</a></span>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICIOS -->
+<section class="section section--white" id="servicios">
+  <div class="wrap">
+    <div class="services-header">
+      <div>
+        <span class="eyebrow reveal">Lo que hacemos</span>
+        <h2 class="h2 reveal reveal-delay-1">Todo en mármol y granito</h2>
+        <p class="lead reveal reveal-delay-2">Desde una encimera de cocina hasta una lápida de cementerio, pasando por mesas, chimeneas y columnas. Fábrica propia, sin intermediarios.</p>
+      </div>
+      <a href="#contacto" class="btn btn-outline" style="flex-shrink:0;">Pedir presupuesto</a>
+    </div>
+    <div class="services-grid">
+
+      <div class="svc reveal">
+        <div class="svc__num">01</div>
+        <div class="svc__icon">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="22" width="32" height="6" rx="1.5" stroke="#9FCAD2" stroke-width="1.8"/>
+            <rect x="8" y="28" width="4" height="8" rx="1" stroke="#9FCAD2" stroke-width="1.6"/>
+            <rect x="28" y="28" width="4" height="8" rx="1" stroke="#9FCAD2" stroke-width="1.6"/>
+            <path d="M10 22V12a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10" stroke="#9FCAD2" stroke-width="1.6" stroke-linejoin="round"/>
+            <circle cx="20" cy="17" r="2.5" stroke="#9FCAD2" stroke-width="1.6"/>
+          </svg>
+        </div>
+        <h3 class="svc__title">Encimeras de Cocina</h3>
+        <p class="svc__desc">Diseño, corte y montaje de encimeras en mármol o granito. Medidas exactas, bordes personalizados y sellado profesional.</p>
+        <div class="svc__tags">
+          <span class="svc__tag">Mármol</span>
+          <span class="svc__tag">Granito</span>
+          <span class="svc__tag">Cuarzo</span>
+        </div>
+      </div>
+
+      <div class="svc reveal">
+        <div class="svc__num">02</div>
+        <div class="svc__icon">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8 32h24" stroke="#9FCAD2" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M10 32V18a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v14" stroke="#9FCAD2" stroke-width="1.6" stroke-linejoin="round"/>
+            <rect x="15" y="20" width="10" height="7" rx="5" stroke="#9FCAD2" stroke-width="1.6"/>
+            <path d="M20 10v4M16 11l2 3M24 11l-2 3" stroke="#9FCAD2" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3 class="svc__title">Baños</h3>
+        <p class="svc__desc">Platos de ducha, lavabos, revestimientos y alféizares en piedra natural. Integración perfecta con el diseño del espacio.</p>
+        <div class="svc__tags">
+          <span class="svc__tag">Platos de ducha</span>
+          <span class="svc__tag">Lavabos</span>
+          <span class="svc__tag">Revestimientos</span>
+        </div>
+      </div>
+
+      <div class="svc reveal">
+        <div class="svc__num">03</div>
+        <div class="svc__icon">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8 34h24M12 34V14M28 34V14" stroke="#9FCAD2" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M10 14h20" stroke="#9FCAD2" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M14 14V10a6 6 0 0 1 12 0v4" stroke="#9FCAD2" stroke-width="1.6" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="svc__title">Decoración</h3>
+        <p class="svc__desc">Mesas, chimeneas, columnas, zócalos y piezas decorativas en mármol y granito para interiores y exteriores.</p>
+        <div class="svc__tags">
+          <span class="svc__tag">Mesas</span>
+          <span class="svc__tag">Chimeneas</span>
+          <span class="svc__tag">Columnas</span>
+        </div>
+      </div>
+
+      <div class="svc reveal">
+        <div class="svc__num">04</div>
+        <div class="svc__icon">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="10" y="8" width="20" height="26" rx="2" stroke="#9FCAD2" stroke-width="1.8"/>
+            <path d="M10 16h20" stroke="#9FCAD2" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M15 22h10M15 26h7" stroke="#9FCAD2" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M17 8V6a3 3 0 0 1 6 0v2" stroke="#9FCAD2" stroke-width="1.6" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="svc__title">Trabajos de Cementerio</h3>
+        <p class="svc__desc">Lápidas, nichos, panteones y monumentos funerarios. A 200 m del Cementerio de La Almudena. Grabado e inscripciones incluidos.</p>
+        <div class="svc__tags">
+          <span class="svc__tag">Lápidas</span>
+          <span class="svc__tag">Nichos</span>
+          <span class="svc__tag">Grabado</span>
+          <span class="svc__tag">Inscripciones</span>
+        </div>
+      </div>
+
+      <div class="svc reveal">
+        <div class="svc__num">05</div>
+        <div class="svc__icon">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="28" width="32" height="4" rx="1" stroke="#9FCAD2" stroke-width="1.8"/>
+            <rect x="8" y="20" width="8" height="8" stroke="#9FCAD2" stroke-width="1.6"/>
+            <rect x="16" y="20" width="8" height="8" stroke="#9FCAD2" stroke-width="1.6"/>
+            <rect x="24" y="20" width="8" height="8" stroke="#9FCAD2" stroke-width="1.6"/>
+            <rect x="8" y="12" width="8" height="8" stroke="#9FCAD2" stroke-width="1.6"/>
+            <rect x="24" y="12" width="8" height="8" stroke="#9FCAD2" stroke-width="1.6"/>
+          </svg>
+        </div>
+        <h3 class="svc__title">Suelos y Pavimentos</h3>
+        <p class="svc__desc">Solados en mármol, granito y pizarra para interiores y exteriores. Pulido, abrillantado y mantenimiento.</p>
+        <div class="svc__tags">
+          <span class="svc__tag">Interior</span>
+          <span class="svc__tag">Exterior</span>
+          <span class="svc__tag">Pulido</span>
+        </div>
+      </div>
+
+      <div class="svc reveal">
+        <div class="svc__num">06</div>
+        <div class="svc__icon">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="20" cy="20" r="12" stroke="#9FCAD2" stroke-width="1.8"/>
+            <path d="M14 26c0-4 3-7 6-7s6 3 6 7" stroke="#9FCAD2" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M17 16l-4-4M23 16l4-4M20 14v-4" stroke="#9FCAD2" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3 class="svc__title">Restauración</h3>
+        <p class="svc__desc">Recuperación y pulido de mármoles y granitos deteriorados, tanto en viviendas como en monumentos funerarios.</p>
+        <div class="svc__tags">
+          <span class="svc__tag">Pulido</span>
+          <span class="svc__tag">Recuperación</span>
+          <span class="svc__tag">Limpieza</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- MATERIALES / GALERÍA -->
+<section class="section section--stone" id="materiales">
+  <div class="wrap">
+    <div class="gallery-intro">
+      <div>
+        <span class="eyebrow reveal">Materiales y trabajos</span>
+        <h2 class="h2 reveal reveal-delay-1">Piedra natural para cada uso</h2>
+        <p class="lead reveal reveal-delay-2">Mármol, granito, travertino, pizarra y caliza. Fabricamos desde nuestra planta en Arganda del Rey con maquinaria de corte CNC.</p>
+      </div>
+      <div>
+        <p style="font-size:14px;color:var(--stone-600);line-height:1.8;margin-bottom:24px;">
+          Al fabricar en nuestra planta de Arganda del Rey controlamos cada fase: corte, pulido y acabado. Sin intermediarios, mejor precio y mayor calidad. Visítanos en La Elipa para ver los materiales en persona.
+        </p>
+        <a href="#nosotros" class="btn btn-dark">Ver ubicaciones</a>
+      </div>
+    </div>
+    <div class="gallery-grid">
+      <div class="g-item reveal">
+        <img src="https://images.unsplash.com/photo-1556909172-54557c7e4fb7?w=900&q=80&fit=crop&crop=center" alt="Encimera de cocina en mármol blanco" loading="lazy" />
+        <div class="g-overlay"></div>
+        <span class="g-tag">Cocina</span>
+        <span class="g-caption">Encimera en mármol blanco</span>
+        <span class="g-sample">Foto de ejemplo</span>
+      </div>
+      <div class="g-item reveal">
+        <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=700&q=80&fit=crop&crop=center" alt="Baño en mármol" loading="lazy" />
+        <div class="g-overlay"></div>
+        <span class="g-tag g-tag--dark">Baño</span>
+        <span class="g-caption">Revestimiento de baño en mármol</span>
+        <span class="g-sample">Foto de ejemplo</span>
+      </div>
+      <div class="g-item reveal">
+        <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=600&q=80&fit=crop&crop=center" alt="Interior con piedra decorativa" loading="lazy" />
+        <div class="g-overlay"></div>
+        <span class="g-tag">Decoración</span>
+        <span class="g-caption">Chimenea y columnas en mármol</span>
+        <span class="g-sample">Foto de ejemplo</span>
+      </div>
+      <div class="g-item reveal">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80&fit=crop&crop=center" alt="Suelo en mármol pulido" loading="lazy" />
+        <div class="g-overlay"></div>
+        <span class="g-tag">Suelo</span>
+        <span class="g-caption">Pavimento en mármol pulido</span>
+        <span class="g-sample">Foto de ejemplo</span>
+      </div>
+      <div class="g-item reveal">
+        <img src="https://images.unsplash.com/photo-1565538810643-b5bdb714032a?w=600&q=80&fit=crop&crop=center" alt="Lápida en granito" loading="lazy" />
+        <div class="g-overlay"></div>
+        <span class="g-tag g-tag--dark">Cementerio</span>
+        <span class="g-caption">Trabajos funerarios en granito</span>
+        <span class="g-sample">Foto de ejemplo</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- UBICACIONES -->
+<section class="section section--white" id="nosotros">
+  <div class="wrap">
+    <span class="eyebrow reveal">Dónde estamos</span>
+    <h2 class="h2 reveal reveal-delay-1">Oficina y fábrica propia en Madrid</h2>
+    <p class="lead reveal reveal-delay-2">Atención al cliente en La Elipa y producción en Arganda del Rey. Sin intermediarios.</p>
+    <div class="locations-grid">
+
+      <div class="loc-card reveal">
+        <div class="loc-card__map">
+          <iframe src="https://maps.google.com/maps?q=Calle+Santa+Prisca+7+Madrid+28017&output=embed&hl=es&z=16" loading="lazy" allowfullscreen title="Oficina Hermanos Ruiz — La Elipa, Madrid"></iframe>
+        </div>
+        <div class="loc-card__body">
+          <div class="loc-card__type">Oficina y exposición</div>
+          <div class="loc-card__name">Hermanos Ruiz — La Elipa</div>
+          <div class="loc-card__row">
+            <span class="loc-card__row-label">Dirección</span>
+            <span>C/ Santa Prisca, nº 7, 28017 Madrid</span>
+          </div>
+          <div class="loc-card__row">
+            <span class="loc-card__row-label">Teléfono</span>
+            <span>91 405 72 83 · 606 59 56 91</span>
+          </div>
+          <div class="loc-card__row">
+            <span class="loc-card__row-label">Email</span>
+            <span>info@marmolesruiz.es</span>
+          </div>
+          <div class="loc-card__row">
+            <span class="loc-card__row-label">Horario</span>
+            <span>L–V 9:00–14:00 h · Otros con cita</span>
+          </div>
+          <div class="loc-card__note">A 200 metros del Cementerio de La Almudena</div>
+        </div>
+      </div>
+
+      <div class="loc-card reveal">
+        <div class="loc-card__map">
+          <iframe src="https://maps.google.com/maps?q=Camino+San+Martin+de+la+Vega+69+Arganda+del+Rey+Madrid&output=embed&hl=es&z=15" loading="lazy" allowfullscreen title="Fábrica Hermanos Ruiz — Arganda del Rey"></iframe>
+        </div>
+        <div class="loc-card__body">
+          <div class="loc-card__type">Fábrica y taller</div>
+          <div class="loc-card__name">Fábrica — Arganda del Rey</div>
+          <div class="loc-card__row">
+            <span class="loc-card__row-label">Dirección</span>
+            <span>Pol. Ind. «El Olivar», Camino San Martín de la Vega 69, 28500 Arganda del Rey</span>
+          </div>
+          <div class="loc-card__row">
+            <span class="loc-card__row-label">Fax</span>
+            <span>91 870 67 81</span>
+          </div>
+          <div class="loc-card__row">
+            <span class="loc-card__row-label">Equipos</span>
+            <span>Corte CNC · Pulido industrial · Grabado</span>
+          </div>
+          <div class="loc-card__note">Producción propia — fabricamos sin intermediarios</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section class="section section--stone" id="proceso">
+  <div class="wrap">
+    <div style="text-align:center; max-width:540px; margin:0 auto;">
+      <span class="eyebrow reveal">Cómo trabajamos</span>
+      <h2 class="h2 reveal reveal-delay-1">Proceso claro, sin sorpresas</h2>
+      <p class="lead" style="margin:0 auto;">De la primera llamada a la instalación final, acompañamos cada paso.</p>
+    </div>
+    <div class="process-grid">
+      <div class="step reveal">
+        <div class="step__arrow">
+          <svg viewBox="0 0 10 10"><polyline points="3,2 7,5 3,8"/></svg>
+        </div>
+        <div class="step__num">01</div>
+        <h4 class="step__title">Consulta gratuita</h4>
+        <p class="step__desc">Nos cuentas el proyecto por teléfono, email o visita presencial. Sin compromiso.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step__arrow">
+          <svg viewBox="0 0 10 10"><polyline points="3,2 7,5 3,8"/></svg>
+        </div>
+        <div class="step__num">02</div>
+        <h4 class="step__title">Medición a domicilio</h4>
+        <p class="step__desc">Nuestro equipo se desplaza y toma medidas exactas in situ, sin coste adicional.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step__arrow">
+          <svg viewBox="0 0 10 10"><polyline points="3,2 7,5 3,8"/></svg>
+        </div>
+        <div class="step__num">03</div>
+        <h4 class="step__title">Presupuesto detallado</h4>
+        <p class="step__desc">Recibes un presupuesto completo y transparente, sin costes ocultos ni letra pequeña.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step__num">04</div>
+        <h4 class="step__title">Fabricación e instalación</h4>
+        <p class="step__desc">Producimos en nuestra fábrica de Arganda e instalamos con precisión milimétrica.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="section section--white" id="contacto">
+  <div class="wrap">
+    <span class="eyebrow reveal">Contacto</span>
+    <h2 class="h2 reveal reveal-delay-1">Pide tu presupuesto sin compromiso</h2>
+    <p class="lead reveal reveal-delay-2">Respondemos en menos de 24 horas en días laborables.</p>
+    <div class="contact-grid">
+      <div>
+        <div class="contact-block reveal">
+          <div class="contact-block__label">Teléfonos</div>
+          <div class="contact-block__value">
+            <a href="tel:914057283">91 405 72 83</a><br />
+            <a href="tel:606595691">606 59 56 91</a>
+          </div>
+          <div class="contact-block__sub">Fax: 91 405 72 84</div>
+        </div>
+        <div class="contact-block reveal">
+          <div class="contact-block__label">Email</div>
+          <div class="contact-block__value">
+            <a href="mailto:info@marmolesruiz.es">info@marmolesruiz.es</a>
+          </div>
+        </div>
+        <div class="contact-block reveal">
+          <div class="contact-block__label">Dirección</div>
+          <div class="contact-block__value" style="font-size:17px;">C/ Santa Prisca, nº 7</div>
+          <div class="contact-block__sub">28017 Madrid · La Elipa<br />A 200 m del Cementerio de La Almudena</div>
+        </div>
+        <div class="contact-block reveal">
+          <div class="contact-block__label">Horario</div>
+          <div class="contact-hours">
+            <div class="contact-hours__row">
+              <span class="contact-hours__day">Lunes a Viernes</span>
+              <span class="contact-hours__time">9:00 – 14:00 h</span>
+            </div>
+            <div class="contact-hours__row">
+              <span class="contact-hours__day">Otros horarios</span>
+              <span class="contact-hours__time">Con cita previa</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form">
+        <div class="contact-form__title">Cuéntanos tu proyecto</div>
+        <div class="form-row">
+          <div class="fg">
+            <label>Nombre</label>
+            <input type="text" placeholder="Tu nombre completo" />
+          </div>
+          <div class="fg">
+            <label>Teléfono</label>
+            <input type="tel" placeholder="6XX XXX XXX" />
+          </div>
+        </div>
+        <div class="fg">
+          <label>Email</label>
+          <input type="email" placeholder="tu@email.com" />
+        </div>
+        <div class="fg">
+          <label>Tipo de trabajo</label>
+          <select>
+            <option value="">Selecciona...</option>
+            <option>Encimera de cocina</option>
+            <option>Baño o revestimiento</option>
+            <option>Mesas, chimeneas o decoración</option>
+            <option>Suelo o pavimento</option>
+            <option>Lápida, nicho u otro trabajo funerario</option>
+            <option>Restauración</option>
+            <option>Otro</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label>Descripción</label>
+          <textarea placeholder="Dimensiones aproximadas, material preferido, plazo..."></textarea>
+        </div>
+        <button class="btn btn-dark" style="width:100%;justify-content:center;padding:15px;font-size:15px;">
+          Enviar solicitud
+        </button>
+        <p style="font-size:12px;color:var(--stone-400);text-align:center;margin-top:12px;">
+          Respondemos en menos de 24 h en días laborables
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <div>
+        <div class="footer__logo">
+          <div class="footer__logo-mark">HR</div>
+          <div>
+            <span class="footer__logo-name">Hermanos Ruiz</span>
+            <span style="display:block;font-size:11px;color:rgba(255,255,255,.35);letter-spacing:.08em;">Mármoles y Granitos · Madrid</span>
+          </div>
+        </div>
+        <p class="footer__brand-desc">
+          Fabricación e instalación de mármoles y granitos desde hace más de 40 años en Madrid. Encimeras, baños, decoración y trabajos funerarios. Fábrica propia en Arganda del Rey.
+        </p>
+        <div class="footer__contact-line"><strong>Tel:</strong> <a href="tel:914057283" style="color:inherit;">91 405 72 83</a> · <a href="tel:606595691" style="color:inherit;">606 59 56 91</a></div>
+        <div class="footer__contact-line"><strong>Fax:</strong> 91 405 72 84</div>
+        <div class="footer__contact-line"><strong>Email:</strong> <a href="mailto:info@marmolesruiz.es" style="color:inherit;">info@marmolesruiz.es</a></div>
+        <div class="footer__contact-line"><strong>Oficina:</strong> C/ Santa Prisca 7, 28017 Madrid</div>
+      </div>
+      <div>
+        <div class="footer__col-title">Servicios</div>
+        <ul class="footer__links">
+          <li><a href="#servicios">Encimeras de cocina</a></li>
+          <li><a href="#servicios">Baños</a></li>
+          <li><a href="#servicios">Decoración</a></li>
+          <li><a href="#servicios">Suelos y pavimentos</a></li>
+          <li><a href="#servicios">Restauración</a></li>
+          <li><a href="#servicios">Trabajos funerarios</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer__col-title">Materiales</div>
+        <ul class="footer__links">
+          <li><a href="#materiales">Mármol</a></li>
+          <li><a href="#materiales">Granito</a></li>
+          <li><a href="#materiales">Travertino</a></li>
+          <li><a href="#materiales">Pizarra</a></li>
+          <li><a href="#materiales">Caliza</a></li>
+          <li><a href="#materiales">Cuarzo</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer__col-title">Navegación</div>
+        <ul class="footer__links">
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#materiales">Galería</a></li>
+          <li><a href="#nosotros">Ubicaciones</a></li>
+          <li><a href="#proceso">Proceso</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <div class="footer__copy">© 2026 <strong>Mármoles y Granitos Hermanos Ruiz</strong> · Madrid</div>
+      <div class="footer__legal">
+        <a href="#">Aviso legal</a>
+        <a href="#">Privacidad</a>
+        <a href="#">Cookies</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Hide ribbon on scroll, nav follows
+  const ribbon = document.querySelector('.ribbon');
+  const nav = document.querySelector('.nav');
+  window.addEventListener('scroll', () => {
+    const hide = window.scrollY > 80;
+    ribbon.classList.toggle('hidden', hide);
+    nav.classList.toggle('ribbon-hidden', hide);
+  }, { passive: true });
+
+  // Nav active section highlight
+  const navLinks = document.querySelectorAll('.nav__menu a[href^="#"]');
+  const sections = [...navLinks].map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const navObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(a => a.classList.remove('active'));
+        const active = document.querySelector('.nav__menu a[href="#' + entry.target.id + '"]');
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  sections.forEach(s => navObserver.observe(s));
+
+  // Stagger service cards
+  document.querySelectorAll('.services-grid .svc.reveal').forEach((el, i) => {
+    el.style.transitionDelay = (i * 0.08) + 's';
+  });
+
+  // Stagger gallery items
+  document.querySelectorAll('.gallery-grid .g-item.reveal').forEach((el, i) => {
+    el.style.transitionDelay = (i * 0.07) + 's';
+  });
+
+  // Stagger process steps
+  document.querySelectorAll('.process-grid .step.reveal').forEach((el, i) => {
+    el.style.transitionDelay = (i * 0.1) + 's';
+  });
+
+  // Reveal on scroll
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { rootMargin: '0px 0px -60px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+</script>
+</body>
+</html>
